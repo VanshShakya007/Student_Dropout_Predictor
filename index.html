@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dropout Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Right Records Button -->
+    <button class="records-btn" type="button" onclick="openRecordsModal(event)">📋 View Dropout Records</button>
+
+    <div class="card">
+        <h2>Student Dropout Predictor</h2>
+
+        <form id="predictorForm" onsubmit="makePrediction(event)">
+            <div class="form-group">
+                <label for="age">Age at Enrollment</label>
+                <input type="number" id="age" value="20">
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course ID</label>
+                <input type="number" id="course" value="171">
+            </div>
+
+            <div class="form-group">
+                <label for="scholarship">Scholarship Holder</label>
+                <select id="scholarship">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tuition">Tuition Fees Up to Date</label>
+                <select id="tuition">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="grade">1st Sem Grade (0 to 20)</label>
+                <input type="number" step="0.1" id="grade" value="12.0">
+            </div>
+
+            <button type="button" onclick="makePrediction(event)">Predict Risk</button>
+        </form>
+
+        <!-- Static Result Container -->
+        <div id="result" class="result-box">Result will appear here...</div>
+    </div>
+
+    <!-- Records Modal Pop-up -->
+    <div id="recordsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeRecordsModal()">&times;</span>
+            
+            <!-- Modal Header with Action Buttons -->
+            <div class="modal-header">
+                <h3>Saved Student Records</h3>
+                <div class="modal-actions">
+                    <button class="btn-action btn-danger-outline" type="button" onclick="deleteSelectedRecords(event)">🗑️ Delete Selected</button>
+                    <button class="btn-action btn-danger" type="button" onclick="clearAllRecords(event)">⚠️ Clear All Records</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)"></th>
+                            <th>ID</th>
+                            <th>Age</th>
+                            <th>Course</th>
+                            <th>Scholarship</th>
+                            <th>Tuition</th>
+                            <th>Grade</th>
+                            <th>Prediction</th>
+                            <th>Probability</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <!-- Populated by script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
